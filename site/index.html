@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="joy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>恰物 HaoWu · 按状态与心愿直递 3 件好物</title>
+  <meta name="description" content="告别群刷屏链接与凑单噪音。从今日爽感、逆龄健康、圆梦好物三种视角点选当下状态，每次只递 3 件附带硬指标与大实话提醒的严选好价商品，直达京东、淘宝与 Amazon。" />
+  <link rel="canonical" href="https://haowu.hicuc.com/" />
+  <meta property="og:title" content="恰物 HaoWu · 按状态与心愿直递 3 件好物" />
+  <meta property="og:description" content="今日爽感 · 逆龄健康 · 圆梦好物 —— 点选当下状态，每次只递 3 件经得起细查的好价好物。" />
+  <meta property="og:url" content="https://haowu.hicuc.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand" id="brandHome">
+        <span class="brand-seal" aria-hidden="true">恰</span>
+        <span class="brand-copy">
+          <strong id="brandTitle">恰物 · 好物直递</strong>
+          <small id="brandSub">不刷屏 · 每次只递 3 件对症好物</small>
+        </span>
+      </a>
+
+      <nav class="top-actions" aria-label="辅助功能">
+        <button type="button" class="ghost-pill" id="btnStandards">
+          <span id="lblStandards">严选标准</span>
+        </button>
+        <button type="button" class="ghost-pill" id="btnSaved">
+          <span id="lblSaved">♡ 暂存</span>
+          <b class="saved-count" id="savedCount">0</b>
+        </button>
+        <button type="button" class="ghost-pill lang-btn" id="btnLang" aria-label="Switch Language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Hero & 3-Scheme Switcher -->
+    <section class="hero-block" aria-labelledby="heroHeading">
+      <div class="hero-eyebrow" id="heroEyebrow">反群刷屏选品实验 · 三种找好物方式</div>
+      <h1 id="heroHeading">把真正有用的好东西，直接递给此刻需要的你</h1>
+      <p class="hero-lead" id="heroLead">选一种切入视角，点一下你现在的状态，立刻筛出 3 件带硬指标与大实话提醒的好价商品。</p>
+
+      <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="三种推荐方案"></div>
+    </section>
+
+    <!-- Selector Control Card -->
+    <section class="selector-panel" aria-label="状态与预算筛选">
+      <div class="mode-banner">
+        <p class="mode-tagline" id="modeTagline"></p>
+        <a class="sister-link" id="sisterLink" href="https://hicuc.com/" target="_blank" rel="noopener"></a>
+      </div>
+
+      <div class="option-group">
+        <div class="option-label">
+          <span class="step-num">1</span>
+          <strong id="subQuestion">你现在最想怎么爽一下？</strong>
+        </div>
+        <div class="sub-chips" id="subChips" role="radiogroup"></div>
+      </div>
+
+      <div class="option-group">
+        <div class="option-label">
+          <span class="step-num">2</span>
+          <strong id="budgetQuestion">预算怎么安排？</strong>
+        </div>
+        <div class="budget-chips" id="budgetChips" role="radiogroup"></div>
+      </div>
+
+      <form class="ai-bar" id="aiForm" autocomplete="off">
+        <label for="aiInput" class="sr-only" id="aiInputLabel">一句话描述你的具体状态或心愿</label>
+        <input
+          type="text"
+          id="aiInput"
+          maxlength="120"
+          placeholder="或者直接输入一句话状态/心愿，如：熬夜写代码脖子僵、想在飘窗煮茶看雨…"
+        />
+        <button type="submit" class="ai-submit-btn" id="aiSubmitBtn">
+          <span id="aiSubmitText">✦ AI 挑 3 件</span>
+        </button>
+        <button type="button" class="ai-clear-btn" id="aiClearBtn" hidden title="清除输入">✕</button>
+      </form>
+    </section>
+
+    <!-- Results Header + 3 Cards -->
+    <section class="results-section" aria-live="polite">
+      <div class="results-bar">
+        <div class="results-summary-wrap">
+          <span class="ai-badge" id="sourceBadge">严选三联</span>
+          <h2 class="results-summary" id="resultsSummary">正在准备推荐…</h2>
+        </div>
+        <div class="results-controls">
+          <button type="button" class="action-chip" id="btnShuffle">
+            <span id="lblShuffle">↻ 换一组</span>
+          </button>
+          <button type="button" class="action-chip" id="btnShare">
+            <span id="lblShare">🔗 分享这组</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footerNote">恰物 HaoWu · 每件推荐均遵循「看硬参数 · 写清短板 · 跨平台自由比价」原则，价格以各平台实时活动页为准。</p>
+      <div class="footer-links">
+        <a href="https://hicuc.com/" target="_blank" rel="noopener">感官爽感馆</a>
+        <span>·</span>
+        <a href="https://niling.hicuc.com/" target="_blank" rel="noopener">逆龄生理时钟</a>
+        <span>·</span>
+        <a href="https://simiao.hicuc.com/" target="_blank" rel="noopener">云禅古寺许愿</a>
+        <span>·</span>
+        <a href="https://xuewei.hicuc.com/" target="_blank" rel="noopener">观穴 3D 经络</a>
+        <span>·</span>
+        <a href="https://github.com/aicuc/haowu" target="_blank" rel="noopener">GitHub 开源</a>
+      </div>
+      <p class="amz-disclosure" id="amzDisclosure" hidden>As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Vetting Standards -->
+  <div class="modal-backdrop" id="standardsModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="stdModalTitle">
+      <div class="modal-head">
+        <h3 id="stdModalTitle">恰物四条选品铁律</h3>
+        <button type="button" class="modal-close" data-close="standardsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="stdModalBody">
+        <ul class="std-list">
+          <li>
+            <strong>1. 按「人当下的状态」而非货架塞货</strong>
+            <p>不再让你在几百条杂乱优惠群消息里大海捞针，只围绕「今日爽感」「逆龄健康」「圆梦第一步」三个真实生活切面递物。</p>
+          </li>
+          <li>
+            <strong>2. 必须有可核验的硬指标</strong>
+            <p>拒绝空洞营销词。护眼灯只看 Ra≥97 与 RG0，鱼油只看 rTG 与 ≥85% 纯度，二氧化碳表只认 NDIR 红外光学传感器。</p>
+          </li>
+          <li>
+            <strong>3. 每件必写「一句大实话提醒」</strong>
+            <p>再好的东西也有边界与不适合的人。把噪音、尺寸、养护麻烦提前摊开讲明，合适再买不踩坑。</p>
+          </li>
+          <li>
+            <strong>4. 克制每次只递 3 件 + 三平台自由比价</strong>
+            <p>同时给出京东、淘宝与 Amazon 精准型号检索词，哪家有券、哪家物流快，由你自己一眼比定。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Saved Shortlist -->
+  <div class="modal-backdrop" id="savedModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+      <div class="modal-head">
+        <h3 id="savedModalTitle">我的暂存好物单</h3>
+        <button type="button" class="modal-close" data-close="savedModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="savedListWrap" class="saved-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./js/catalog.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

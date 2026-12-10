@@ -1,0 +1,18 @@
+{
+  "name": "haowu",
+  "version": "1.0.0",
+  "description": "恰物 HaoWu — 按「今日爽感 / 逆龄健康 / 圆梦好物」三大意图直递 3 件严选商品的极简 Web/H5 选品工具",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aicuc/haowu.git"
+  },
+  "homepage": "https://haowu.hicuc.com/",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/haowu.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
