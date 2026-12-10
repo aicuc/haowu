@@ -22,7 +22,7 @@ ssh -o BatchMode=yes "$TARGET_HOST" '
   cp -R /opt/haowu/site/. /srv/haowu/
   chown -R caddy:caddy /srv/haowu
   systemctl restart haowu
-  sleep 1
+  sleep 2
   systemctl is-active --quiet haowu
   curl -fsS http://127.0.0.1:8916/api/health
   echo ""
